@@ -1,6 +1,7 @@
 import { BadgeCheck, Check, CreditCard, Sparkles, X } from "lucide-react"
 
 import { PageHeader } from "@/components/dashboard/page-header"
+import { CancelSubscriptionButton } from "@/components/dashboard/cancel-subscription-button"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { UpgradeButton } from "@/components/dashboard/upgrade-button"
 import { EmptyState } from "@/components/empty-state"
@@ -83,7 +84,7 @@ export default async function VendorSubscriptionPage() {
             </p>
           </div>
         </div>
-        {!isPremium && <UpgradeButton />}
+        {isPremium ? <CancelSubscriptionButton /> : <UpgradeButton />}
       </div>
 
       {/* --------------------------------------------------------- plans */}

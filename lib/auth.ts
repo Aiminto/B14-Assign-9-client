@@ -13,6 +13,30 @@ const MONGO_URI =
     "mongodb://localhost:27017/assign-9";
 
 /**
+ * Better Auth and the Express API MUST resolve to the same database: the JWT
+ * the API verifies carries Better Auth's user id, and `requireAuth` looks that
+ * id up in the API's `user` collection. A URI with no database in its path
+ * makes the driver silently fall back to `test`, after which every API call
+ * answers 401 "User no longer exists" even though sign-in succeeded.
+ *
+ * Order: explicit env var → database named in the URI → the documented default
+ * (what `assign-9-server`'s `MONGODB_URI` falls back to as well).
+ *
+ * The path is sliced out by hand rather than with `new URL()`: WHATWG `URL`
+ * cannot parse multi-host Atlas URIs (`host1:27017,host2:27017` makes it
+ * throw). Mirrors `assign-9-server/src/lib/db.ts`.
+ */
+function dbFromUri(uri: string): string | null {
+    const withoutScheme = uri.replace(/^mongodb(\+srv)?:\/\//i, "");
+    const pathStart = withoutScheme.indexOf("/");
+    if (pathStart === -1) return null;
+    return withoutScheme.slice(pathStart + 1).split(/[?#]/)[0] || null;
+}
+
+const MONGO_DB_NAME =
+    process.env.MONGODB_DB_NAME || dbFromUri(MONGO_URI) || "assign-9";
+
+/**
  * The MongoDB driver permanently closes its topology when a connection
  * attempt fails (a transient Atlas/network hiccup is enough) and never
  * reconnects: every later query then throws `MongoTopologyClosedError`, which
@@ -82,7 +106,7 @@ function currentClient(): MongoClient {
 }
 
 function currentDb(): Db {
-    return getStore().client.db();
+    return getStore().client.db(MONGO_DB_NAME);
 }
 
 /** Resolves to the live client on every property access. */

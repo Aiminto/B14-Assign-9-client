@@ -6,7 +6,7 @@
  * token. The server answers every route with
  * `{ success, data }` or `{ success, error }`, which this module unwraps.
  *
- * See `../../API.md` for the full contract.
+ * See `../../assign-9-server/README.md` for the full endpoint contract.
  */
 
 import { API_URL } from "./constants"

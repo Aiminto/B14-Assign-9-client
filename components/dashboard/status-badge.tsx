@@ -45,15 +45,21 @@ const LABELS: Record<Kind, string> = {
   premium: "Premium",
 }
 
-/** Normalizes any status-ish string into a styled badge. */
+/**
+ * Normalizes any status-ish string into a styled badge.
+ *
+ * Tolerates a missing value: status fields come from the API and an unknown
+ * or absent one must degrade to a neutral badge, never crash the page.
+ */
 export function StatusBadge({
   status,
   className,
 }: {
-  status: string
+  status?: string | null
   className?: string
 }) {
-  const key = status.toLowerCase() as Kind
+  const raw = typeof status === "string" && status ? status : ""
+  const key = raw.toLowerCase() as Kind
   const known = key in STYLES
 
   return (
@@ -65,7 +71,7 @@ export function StatusBadge({
         className
       )}
     >
-      {known ? LABELS[key] : status}
+      {known ? LABELS[key] : raw || "Unknown"}
     </Badge>
   )
 }

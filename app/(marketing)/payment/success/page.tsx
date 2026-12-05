@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { CheckCircle2, Clock, ArrowRight } from "lucide-react"
+import { CheckCircle2, ArrowRight } from "lucide-react"
 
+import { PaymentActivation } from "@/components/payment-activation"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { buttonVariants } from "@/components/ui/button"
 import { formatDate } from "@/lib/constants"
@@ -15,6 +16,9 @@ import type { Subscription } from "@/lib/types"
  * anything — it reads the subscription the *server* currently knows about and
  * tells the vendor that the webhook performs the actual upgrade. That keeps
  * the "do not trust the frontend redirect" rule intact.
+ *
+ * `PaymentActivation` only *watches* the API and asks Next to re-render once
+ * the webhook has landed, so the plan shown here is always server-derived.
  */
 export default async function PaymentSuccessPage({
   searchParams,
@@ -71,13 +75,7 @@ export default async function PaymentSuccessPage({
           </p>
         )}
 
-        {!isPremium && (
-          <p className="mx-auto mt-6 flex max-w-lg items-start justify-center gap-2 rounded-xl bg-lavender-soft/70 p-4 text-left text-sm text-muted-foreground">
-            <Clock className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-            Still showing Free? Give it a moment, then refresh — activation is
-            driven by Stripe&apos;s webhook and never by this page.
-          </p>
-        )}
+        <PaymentActivation initialIsPremium={isPremium} />
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/vendor/subscription" className={buttonVariants()}>

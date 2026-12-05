@@ -1,8 +1,9 @@
 /**
- * Wire types for the WedPlan API (`../API.md`).
+ * Wire types for the WedPlan API (`../../assign-9-server/README.md`).
  *
- * The Express server serializes Mongo documents with `serialize()`, which
- * keeps `_id` and adds `id`; clients read `.id` everywhere.
+ * The Express server serializes Mongo documents with `serialize()` /
+ * `serializeUser()`, which keep `_id` and add `id`; clients read `.id`
+ * everywhere.
  */
 
 import type {

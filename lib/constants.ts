@@ -1,8 +1,9 @@
 /**
  * Shared, framework-agnostic constants for the WedPlan client.
  *
- * Values here mirror the server contract in `../API.md` — if they drift, the
- * app breaks, so treat that document as the source of truth.
+ * Values here mirror the server contract in `../../assign-9-server/README.md`
+ * — if they drift, the app breaks, so treat that document as the source of
+ * truth.
  */
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000/api"
